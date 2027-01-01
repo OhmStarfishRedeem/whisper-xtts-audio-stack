@@ -4,7 +4,7 @@ description: "Production Suno AI music prompt engineering covering strict 200-ch
 license: MIT
 metadata:
   category: "Audio Speech And Music AI"
-  version: "2.2.7"
+  version: "2.4.0"
 ---
 
 # AI Music Suno Prompts
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Enforcing clean arrangement progression via canonical bracketed metatags (`[Intro]`, `[Pre-Chorus]`, `[Chorus]`, `[Bridge]`, `[Outro]`)
 - Preventing vocal muddiness and rushed phrasing by validating syllable-per-bar density against target BPM
 - Stripping blocked artist names, contradictory genre pairings, and unclosed brackets before Suno API submission
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-ai-music-suno-prompts.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json || node .claude/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json || node .cursor/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs`, `.claude/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs`, or `.cursor/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs`.)*
 
 ## Architecture & Implementation Rules
 

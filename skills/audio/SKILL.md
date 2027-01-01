@@ -4,7 +4,7 @@ description: "Production streaming audio and speech DSP patterns covering fixed-
 license: MIT
 metadata:
   category: "Audio Speech & Music AI"
-  version: "2.2.7"
+  version: "2.4.0"
 ---
 
 # Audio
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating audio glitches, buffer underruns, and heap allocations inside real-time DSP callbacks
 - Normalizing heterogeneous sample rates (16 kHz / 48 kHz), mono downmixing, and PCM16 quantization safely
 - Implementing bounded ring-buffer backpressure and RMS/VAD silence gating for streaming voice services
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-audio.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/audio/scripts/check-audio.mjs --json || node .claude/skills/audio/scripts/check-audio.mjs --json || node .cursor/skills/audio/scripts/check-audio.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/audio/scripts/check-audio.mjs`, `.claude/skills/audio/scripts/check-audio.mjs`, or `.cursor/skills/audio/scripts/check-audio.mjs`.)*
 
 ## Architecture & Implementation Rules
 
