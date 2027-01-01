@@ -1,12 +1,10 @@
 {
-  "name": "xtts-v2-tts-skill-tools",
-  "version": "2.2.7",
+  "name": "@ohmstarfishredeem/xtts-v2-tts-check",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": {
-    "check": "node scripts/check-xtts-v2-tts.mjs --json",
-    "check:strict": "node scripts/check-xtts-v2-tts.mjs --strict",
-    "check:schema": "node scripts/check-xtts-v2-tts.mjs --schema"
+  "dependencies": {
+    "@tsconfig/strictest": "^2.0.5"
   }
 }
