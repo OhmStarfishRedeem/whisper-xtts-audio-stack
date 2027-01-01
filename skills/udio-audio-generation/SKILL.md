@@ -11,6 +11,16 @@ metadata:
 
 Production Udio AI music post-production engineering covering equal-power raised-cosine crossfading across 32-second extensions, DC-offset removal, `-1.0 dBTP` true-peak protection, and streaming loudness mastering.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-udio-audio-generation.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json || node "$HOME/.agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs" --json || node "%USERPROFILE%/.agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs" --json || node .claude/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json || node .cursor/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs`, `.claude/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs`, `.cursor/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs` and global `-g` installs at `~/.agents/skills/udio-audio-generation/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Mastering AI-generated music stems to streaming targets (`-14.0 LUFS`, `-1.0 dBTP`) at 48 kHz / 24-bit WAV
 - Eliminating sub-bass DC bias and inter-sample true-peak clipping before video muxing or distribution
 - Building deterministic audio post-processing chains for Udio vocal, drum, bass, and harmonic stem exports
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-udio-audio-generation.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json || node .claude/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json || node .cursor/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs`, `.claude/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs`, or `.cursor/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs`.)*
 
 ## Architecture & Implementation Rules
 

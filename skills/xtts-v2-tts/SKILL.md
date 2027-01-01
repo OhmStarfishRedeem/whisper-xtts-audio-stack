@@ -11,6 +11,16 @@ metadata:
 
 Production Coqui XTTS-v2 neural text-to-speech engineering covering clean 6-12s speaker reference validation, cached `gpt_cond_latent` / `speaker_embedding` reuse, <=250-char punctuation chunking, and 24 kHz PCM stitching.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-xtts-v2-tts.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json || node "$HOME/.agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs" --json || node "%USERPROFILE%/.agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs" --json || node .claude/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json || node .cursor/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs`, `.claude/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs`, `.cursor/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs` and global `-g` installs at `~/.agents/skills/xtts-v2-tts/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Preventing XTTS-v2 truncation, prosody collapse, and babbling by splitting scripts below the 250-character sequence ceiling
 - Validating speaker reference WAV clips (6-12s clean mono speech, zero background music) before extracting embeddings
 - Stitching chunked 24 kHz float32/int16 PCM waveforms with natural inter-sentence pauses and peak normalization
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-xtts-v2-tts.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json || node .claude/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json || node .cursor/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs`, `.claude/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs`, or `.cursor/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs`.)*
 
 ## Architecture & Implementation Rules
 

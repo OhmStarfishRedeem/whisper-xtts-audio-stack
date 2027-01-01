@@ -11,6 +11,16 @@ metadata:
 
 Production streaming audio and speech DSP patterns covering fixed-frame PCM chunking, DC-offset filtering, bounded ring buffers, hard-clipping guards, and zero-allocation callbacks.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-audio.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/audio/scripts/check-audio.mjs --json || node "$HOME/.agents/skills/audio/scripts/check-audio.mjs" --json || node "%USERPROFILE%/.agents/skills/audio/scripts/check-audio.mjs" --json || node .claude/skills/audio/scripts/check-audio.mjs --json || node .cursor/skills/audio/scripts/check-audio.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/audio/scripts/check-audio.mjs`, `.claude/skills/audio/scripts/check-audio.mjs`, `.cursor/skills/audio/scripts/check-audio.mjs` and global `-g` installs at `~/.agents/skills/audio/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating audio glitches, buffer underruns, and heap allocations inside real-time DSP callbacks
 - Normalizing heterogeneous sample rates (16 kHz / 48 kHz), mono downmixing, and PCM16 quantization safely
 - Implementing bounded ring-buffer backpressure and RMS/VAD silence gating for streaming voice services
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-audio.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/audio/scripts/check-audio.mjs --json || node .claude/skills/audio/scripts/check-audio.mjs --json || node .cursor/skills/audio/scripts/check-audio.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/audio/scripts/check-audio.mjs`, `.claude/skills/audio/scripts/check-audio.mjs`, or `.cursor/skills/audio/scripts/check-audio.mjs`.)*
 
 ## Architecture & Implementation Rules
 
