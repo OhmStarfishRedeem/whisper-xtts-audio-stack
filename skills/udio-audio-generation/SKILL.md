@@ -16,10 +16,10 @@ Production Udio AI music post-production engineering covering equal-power raised
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-udio-audio-generation.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json || node "$HOME/.agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs" --json || node "%USERPROFILE%/.agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs" --json || node .claude/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json || node .cursor/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json
+node .agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs`, `.claude/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs`, `.cursor/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs` and global `-g` installs at `~/.agents/skills/udio-audio-generation/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json` or `node .cursor/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-udio-audio-generation.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

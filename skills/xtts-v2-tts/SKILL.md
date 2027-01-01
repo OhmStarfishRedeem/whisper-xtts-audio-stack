@@ -16,10 +16,10 @@ Production Coqui XTTS-v2 neural text-to-speech engineering covering clean 6-12s 
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-xtts-v2-tts.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json || node "$HOME/.agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs" --json || node "%USERPROFILE%/.agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs" --json || node .claude/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json || node .cursor/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json
+node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs`, `.claude/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs`, `.cursor/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs` and global `-g` installs at `~/.agents/skills/xtts-v2-tts/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json` or `node .cursor/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-xtts-v2-tts.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

@@ -16,10 +16,10 @@ Production Suno AI music prompt engineering covering strict 200-character style-
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-ai-music-suno-prompts.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json || node "$HOME/.agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs" --json || node "%USERPROFILE%/.agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs" --json || node .claude/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json || node .cursor/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json
+node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs`, `.claude/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs`, `.cursor/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs` and global `-g` installs at `~/.agents/skills/ai-music-suno-prompts/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json` or `node .cursor/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-ai-music-suno-prompts.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
