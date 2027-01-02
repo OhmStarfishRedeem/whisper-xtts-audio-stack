@@ -4,7 +4,7 @@ description: "Production streaming audio and speech DSP patterns covering fixed-
 license: MIT
 metadata:
   category: "Audio Speech & Music AI"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Audio

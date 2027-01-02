@@ -4,7 +4,7 @@
 // Repository Baseline Suite: OhmStarfishRedeem/whisper-xtts-audio-stack (edition 133d53077e2d)
 import fs from 'node:fs';
 import path from 'node:path';
-import strictest from '@tsconfig/strictest';
+import minimist from 'minimist';
 
 const SKILL_SLUG = "ai-music-suno-prompts";
 const SKILL_TITLE = "AI Music Suno Prompts";
@@ -27,28 +27,14 @@ const CANONICAL_SECTION_METATAGS_AND_END_MARKER_RE = /\bexport\s+type\s+SectionK
 const NO_ARTIST_COPYRIGHT_NAME_IN_STYLE_PROMPT_HYGIENE_ANTI_RE = /\bMAX_STYLE_CHARS\s*=\s*[5-9]\d{2,}\b|in the style of\s+[A-Z]/;
 
 function parseArgs(argv) {
-  let json = false;
-  let strict = false;
-  let schema = false;
-  let cwd = process.cwd();
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (arg === '--json') {
-      json = true;
-    } else if (arg === '--strict') {
-      strict = true;
-    } else if (arg === '--schema') {
-      schema = true;
-    } else if (arg === '--cwd' && i + 1 < argv.length) {
-      cwd = path.resolve(argv[i + 1]);
-      i += 1;
-    } else if (arg.startsWith('--cwd=')) {
-      cwd = path.resolve(arg.slice('--cwd='.length));
-    } else if (!arg.startsWith('-')) {
-      cwd = path.resolve(arg);
-    }
-  }
-  return { json, strict, schema, cwd };
+  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
+  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
+  return {
+    json: Boolean(parsed.json),
+    strict: Boolean(parsed.strict),
+    schema: Boolean(parsed.schema),
+    cwd: path.resolve(String(rawCwd)),
+  };
 }
 
 function resolveWorkspaceRoot(inputDir) {
@@ -275,7 +261,7 @@ function readJsoncSafe(realCwd, relPath) {
   }
 }
 
-async function runCheck() {
+function runCheck() {
   const opts = parseArgs(process.argv.slice(2));
   const realCwd = resolveWorkspaceRoot(opts.cwd);
 
@@ -455,8 +441,7 @@ async function runCheck() {
 }
 
 try {
-  await runCheck();
-  try { await strictest.resolveTsConfigMatrix(); } catch {}
+  runCheck();
 } catch (err) {
   const message = err instanceof Error ? err.message : String(err);
   process.stderr.write(`${SCRIPT_NAME} error: ${message}\n`);

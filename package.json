@@ -1,13 +1,13 @@
 {
   "name": "@ohmstarfishredeem/whisper-xtts-audio-stack",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "description": "Production AI coding agent skills and workspace verification rules (whisper-auto-captions, xtts-v2-tts, audio, udio-audio-generation, ai-music-suno-prompts).",
   "scripts": {
-    "postinstall": "node skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json",
-    "prepare": "node skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json",
     "check": "node skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json",
+    "check:strict": "node skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --strict",
     "test": "node skills/whisper-auto-captions/scripts/check-whisper-auto-captions.mjs --json"
   }
 }

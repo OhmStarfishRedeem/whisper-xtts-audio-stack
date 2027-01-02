@@ -4,7 +4,7 @@ description: "Production Coqui XTTS-v2 neural text-to-speech engineering coverin
 license: MIT
 metadata:
   category: "Audio Speech And Music AI"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # XTTS-v2 TTS

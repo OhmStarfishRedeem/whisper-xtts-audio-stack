@@ -4,7 +4,7 @@ description: "Production Suno AI music prompt engineering covering strict 200-ch
 license: MIT
 metadata:
   category: "Audio Speech And Music AI"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # AI Music Suno Prompts
