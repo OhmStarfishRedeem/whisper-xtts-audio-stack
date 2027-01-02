@@ -122,27 +122,27 @@ export function compileSunoTrack(spec: SunoTrackSpec): CompiledSunoPrompt {
 
 ## AI Music Suno Prompts Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing AI Music Suno Prompts modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and AI Music Suno Prompts architectural gates (`maxStyleChars200AndBpmRange`, `syllablePerBarMeterLinter`, `canonicalSectionMetatagsAndEndMarker`, `noArtistCopyrightNameInStylePromptHygiene`) before modifying files:
+When implementing, refactoring, or auditing AI Music Suno Prompts modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and AI Music Suno Prompts architectural gates (`maxStyleChars200AndBpmRange`, `syllablePerBarMeterLinter`, `canonicalSectionMetatagsAndEndMarker`, `noArtistCopyrightNameInStylePromptHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/ai-music-suno-prompts` or `.claude/skills/ai-music-suno-prompts`, run the corresponding `scripts/check-ai-music-suno-prompts.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/ai-music-suno-prompts`, `.claude/skills/ai-music-suno-prompts`, `.windsurf/skills/ai-music-suno-prompts`, or `skills/ai-music-suno-prompts`, replace `.agents/skills/ai-music-suno-prompts` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`sunoCompilerTsConfigReady`, `targetFilesFound`, `maxStyleChars200AndBpmRange`, `syllablePerBarMeterLinter`, `canonicalSectionMetatagsAndEndMarker`, `noArtistCopyrightNameInStylePromptHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`sunoCompilerTsConfigReady`, `targetFilesFound`, `maxStyleChars200AndBpmRange`, `syllablePerBarMeterLinter`, `canonicalSectionMetatagsAndEndMarker`, `noArtistCopyrightNameInStylePromptHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `sunoCompilerTsConfigReady`, `targetFilesFound`, `maxStyleChars200AndBpmRange`, `syllablePerBarMeterLinter`, `canonicalSectionMetatagsAndEndMarker`, or `noArtistCopyrightNameInStylePromptHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved AI Music Suno Prompts manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Review target BPM, vocal profile, acoustic instrumentation priority, and lyric meter constraints before compiling Suno prompts. Run `node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Review target BPM, vocal profile, acoustic instrumentation priority, and lyric meter constraints before compiling Suno prompts.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

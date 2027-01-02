@@ -114,27 +114,27 @@ def master_udio_wav(source_wav: Path, output_wav: Path, target: MasteringTarget)
 
 ## Udio Audio Generation Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Udio Audio Generation modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Udio Audio Generation architectural gates (`dcOffsetRemovalAndSampleClamping`, `equalPowerCosSinCrossfade`, `highpassLoudnormAndPcm24LeAtomicWav`, `noShellTrueFfmpegMasteringHygiene`) before modifying files:
+When implementing, refactoring, or auditing Udio Audio Generation modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Udio Audio Generation architectural gates (`dcOffsetRemovalAndSampleClamping`, `equalPowerCosSinCrossfade`, `highpassLoudnormAndPcm24LeAtomicWav`, `noShellTrueFfmpegMasteringHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/udio-audio-generation` or `.claude/skills/udio-audio-generation`, run the corresponding `scripts/check-udio-audio-generation.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/udio-audio-generation`, `.claude/skills/udio-audio-generation`, `.windsurf/skills/udio-audio-generation`, or `skills/udio-audio-generation`, replace `.agents/skills/udio-audio-generation` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`udioMasteringPyprojectReady`, `targetFilesFound`, `dcOffsetRemovalAndSampleClamping`, `equalPowerCosSinCrossfade`, `highpassLoudnormAndPcm24LeAtomicWav`, `noShellTrueFfmpegMasteringHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`udioMasteringPyprojectReady`, `targetFilesFound`, `dcOffsetRemovalAndSampleClamping`, `equalPowerCosSinCrossfade`, `highpassLoudnormAndPcm24LeAtomicWav`, `noShellTrueFfmpegMasteringHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `udioMasteringPyprojectReady`, `targetFilesFound`, `dcOffsetRemovalAndSampleClamping`, `equalPowerCosSinCrossfade`, `highpassLoudnormAndPcm24LeAtomicWav`, or `noShellTrueFfmpegMasteringHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Udio Audio Generation manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect Udio chunk sample rates, extension splice offsets, and peak headroom before running equal-power crossfading and loudness mastering. Run `node .agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect Udio chunk sample rates, extension splice offsets, and peak headroom before running equal-power crossfading and loudness mastering.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

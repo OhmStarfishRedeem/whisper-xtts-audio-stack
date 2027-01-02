@@ -123,27 +123,27 @@ class XttsV2Synthesizer:
 
 ## XTTS-v2 TTS Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing XTTS-v2 TTS modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and XTTS-v2 TTS architectural gates (`sha256SpeakerLatentCache`, `punctuationAware230CharChunker`, `native24kHzPauseStitchingAndPenalties`, `noOversizedXttsChunkCharsHygiene`) before modifying files:
+When implementing, refactoring, or auditing XTTS-v2 TTS modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and XTTS-v2 TTS architectural gates (`sha256SpeakerLatentCache`, `punctuationAware230CharChunker`, `native24kHzPauseStitchingAndPenalties`, `noOversizedXttsChunkCharsHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/xtts-v2-tts` or `.claude/skills/xtts-v2-tts`, run the corresponding `scripts/check-xtts-v2-tts.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/xtts-v2-tts`, `.claude/skills/xtts-v2-tts`, `.windsurf/skills/xtts-v2-tts`, or `skills/xtts-v2-tts`, replace `.agents/skills/xtts-v2-tts` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`xttsV2PyprojectReady`, `targetFilesFound`, `sha256SpeakerLatentCache`, `punctuationAware230CharChunker`, `native24kHzPauseStitchingAndPenalties`, `noOversizedXttsChunkCharsHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`xttsV2PyprojectReady`, `targetFilesFound`, `sha256SpeakerLatentCache`, `punctuationAware230CharChunker`, `native24kHzPauseStitchingAndPenalties`, `noOversizedXttsChunkCharsHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `xttsV2PyprojectReady`, `targetFilesFound`, `sha256SpeakerLatentCache`, `punctuationAware230CharChunker`, `native24kHzPauseStitchingAndPenalties`, or `noOversizedXttsChunkCharsHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved XTTS-v2 TTS manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Validate clean 6-12s reference WAV recordings, target ISO language code, and text-normalization rules before deploying XTTS-v2 workers. Run `node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Validate clean 6-12s reference WAV recordings, target ISO language code, and text-normalization rules before deploying XTTS-v2 workers.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
