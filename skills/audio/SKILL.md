@@ -1,6 +1,6 @@
 ---
 name: audio
-description: "Production streaming audio and speech DSP patterns covering fixed-frame PCM chunking, DC-offset filtering, bounded ring buffers, hard-clipping guards, and zero-allocation callbacks (run `node .agents/skills/audio/scripts/check-audio.mjs --json` first to inspect workspace baseline)"
+description: "Production streaming audio and speech DSP patterns covering fixed-frame PCM chunking, DC-offset filtering, bounded ring buffers, hard-clipping guards, and zero-allocation callbacks."
 license: MIT
 metadata:
   category: "Audio Speech & Music AI"
@@ -11,15 +11,19 @@ metadata:
 
 Production streaming audio and speech DSP patterns covering fixed-frame PCM chunking, DC-offset filtering, bounded ring buffers, hard-clipping guards, and zero-allocation callbacks.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-audio.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add OhmStarfishRedeem/whisper-xtts-audio-stack@audio -y && node .agents/skills/audio/scripts/check-audio.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/audio/scripts/check-audio.mjs`, `.cursor/skills/audio/scripts/check-audio.mjs`, or `.claude/skills/audio/scripts/check-audio.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/audio/scripts/check-audio.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/audio/scripts/check-audio.mjs --json` or `node .cursor/skills/audio/scripts/check-audio.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-audio.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
