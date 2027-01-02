@@ -85,8 +85,8 @@ def format_ass_time(seconds: float) -> str:
     return f"{hours}:{minutes:02d}:{secs:02d}.{cs:02d}"
 
 
-def sanitize_ass_word(tokens: str) -> str:
-    return tokens.replace("\\", "").replace("{", "(").replace("}", ")").strip()
+def sanitize_ass_word(token: str) -> str:
+    return token.replace("\\", "").replace("{", "(").replace("}", ")").strip()
 
 
 def group_caption_cues(

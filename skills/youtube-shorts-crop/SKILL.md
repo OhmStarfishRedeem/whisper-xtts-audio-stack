@@ -52,7 +52,7 @@ Apply this skill when working on tasks involving:
 from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
-import proc_runner
+import subprocess
 
 @dataclass(frozen=True)
 class TrackSample:
@@ -111,7 +111,7 @@ def render_vertical_short(source: Path, dest: Path, samples: list[TrackSample], 
         "-c:v", "libx264", "-crf", "18", "-preset", "medium",
         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", str(dest),
     ]
-    proc_runner.run(cmd, check=True, timeout=600)
+    subprocess.run(cmd, check=True, timeout=600)
 ```
 
 ## YouTube Shorts Crop Workspace & Architecture Baseline Check (Baseline CLI)

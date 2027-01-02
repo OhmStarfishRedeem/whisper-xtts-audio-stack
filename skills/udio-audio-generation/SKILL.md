@@ -55,7 +55,7 @@ from dataclasses import dataclass
 import math
 import os
 from pathlib import Path
-import proc_runner
+import subprocess
 
 
 @dataclass(frozen=True)
@@ -104,7 +104,7 @@ def master_udio_wav(source_wav: Path, output_wav: Path, target: MasteringTarget)
             "-i", str(source_wav), "-af", af_chain,
             "-c:a", "pcm_s24le", "-ar", str(target.sample_rate_hz), "-ac", "2", str(tmp_wav),
         ]
-        proc_runner.run(cmd, check=True, timeout=300)
+        subprocess.run(cmd, check=True, timeout=300)
         os.replace(tmp_wav, output_wav)
         return output_wav
     finally:
