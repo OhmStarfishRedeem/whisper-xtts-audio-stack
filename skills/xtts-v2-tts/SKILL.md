@@ -1,6 +1,6 @@
 ---
 name: xtts-v2-tts
-description: "Production Coqui XTTS-v2 neural text-to-speech engineering covering clean 6-12s speaker reference validation, cached `gpt_cond_latent` / `speaker_embedding` reuse, <=250-char punctuation chunking, and 24 kHz PCM stitching."
+description: "Production Coqui XTTS-v2 neural text-to-speech engineering covering clean 6-12s speaker reference validation, cached `gpt_cond_latent` / `speaker_embedding` reuse, <=250-char punctuation chunking, and 24 kHz PCM stitching (run `node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Audio Speech And Music AI"

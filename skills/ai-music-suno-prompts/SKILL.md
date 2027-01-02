@@ -1,6 +1,6 @@
 ---
 name: ai-music-suno-prompts
-description: "Production Suno AI music prompt engineering covering strict 200-character style-prompt budgeting, canonical `[Intro]`/`[Verse]`/`[Chorus]` metatag compilation, syllable-per-bar cadence checks, and artist-name stripping."
+description: "Production Suno AI music prompt engineering covering strict 200-character style-prompt budgeting, canonical `[Intro]`/`[Verse]`/`[Chorus]` metatag compilation, syllable-per-bar cadence checks, and artist-name stripping (run `node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Audio Speech And Music AI"

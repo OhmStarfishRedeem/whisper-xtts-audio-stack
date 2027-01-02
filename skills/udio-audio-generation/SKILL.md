@@ -1,6 +1,6 @@
 ---
 name: udio-audio-generation
-description: "Production Udio AI music post-production engineering covering equal-power raised-cosine crossfading across 32-second extensions, DC-offset removal, `-1.0 dBTP` true-peak protection, and streaming loudness mastering."
+description: "Production Udio AI music post-production engineering covering equal-power raised-cosine crossfading across 32-second extensions, DC-offset removal, `-1.0 dBTP` true-peak protection, and streaming loudness mastering (run `node .agents/skills/udio-audio-generation/scripts/check-udio-audio-generation.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Audio Speech And Music AI"

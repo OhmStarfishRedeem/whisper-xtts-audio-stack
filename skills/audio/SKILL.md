@@ -1,6 +1,6 @@
 ---
 name: audio
-description: "Production streaming audio and speech DSP patterns covering fixed-frame PCM chunking, DC-offset filtering, bounded ring buffers, hard-clipping guards, and zero-allocation callbacks."
+description: "Production streaming audio and speech DSP patterns covering fixed-frame PCM chunking, DC-offset filtering, bounded ring buffers, hard-clipping guards, and zero-allocation callbacks (run `node .agents/skills/audio/scripts/check-audio.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Audio Speech & Music AI"
