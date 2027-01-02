@@ -1,6 +1,6 @@
 ---
 name: xtts-v2-tts
-description: "Production Coqui XTTS-v2 neural text-to-speech engineering covering clean 6-12s speaker reference validation, cached `gpt_cond_latent` / `speaker_embedding` reuse, <=250-char punctuation chunking, and 24 kHz PCM stitching."
+description: "Production Coqui XTTS-v2 neural text-to-speech engineering covering clean 6-12s speaker reference validation, cached `gpt_cond_latent` / `speaker_embedding` reuse, <=250-char punctuation chunking, and 24 kHz PCM stitching. Includes bundled read-only workspace baseline inspector (`node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json`)."
 license: MIT
 metadata:
   category: "Audio Speech And Music AI"
@@ -11,7 +11,7 @@ metadata:
 
 Production Coqui XTTS-v2 neural text-to-speech engineering covering clean 6-12s speaker reference validation, cached `gpt_cond_latent` / `speaker_embedding` reuse, <=250-char punctuation chunking, and 24 kHz PCM stitching.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add OhmStarfishRedeem/whisper-xtts-audio-stack@xtts-v2-tts -y && node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs`, `.cursor/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs`, or `.claude/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json` (or `node .cursor/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json` / `node .claude/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/xtts-v2-tts/scripts/check-xtts-v2-tts.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

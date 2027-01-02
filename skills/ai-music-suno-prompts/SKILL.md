@@ -1,6 +1,6 @@
 ---
 name: ai-music-suno-prompts
-description: "Production Suno AI music prompt engineering covering strict 200-character style-prompt budgeting, canonical `[Intro]`/`[Verse]`/`[Chorus]` metatag compilation, syllable-per-bar cadence checks, and artist-name stripping."
+description: "Production Suno AI music prompt engineering covering strict 200-character style-prompt budgeting, canonical `[Intro]`/`[Verse]`/`[Chorus]` metatag compilation, syllable-per-bar cadence checks, and artist-name stripping. Includes bundled read-only workspace baseline inspector (`node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json`)."
 license: MIT
 metadata:
   category: "Audio Speech And Music AI"
@@ -11,7 +11,7 @@ metadata:
 
 Production Suno AI music prompt engineering covering strict 200-character style-prompt budgeting, canonical `[Intro]`/`[Verse]`/`[Chorus]` metatag compilation, syllable-per-bar cadence checks, and artist-name stripping.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add OhmStarfishRedeem/whisper-xtts-audio-stack@ai-music-suno-prompts -y && node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs`, `.cursor/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs`, or `.claude/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json` (or `node .cursor/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json` / `node .claude/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/ai-music-suno-prompts/scripts/check-ai-music-suno-prompts.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

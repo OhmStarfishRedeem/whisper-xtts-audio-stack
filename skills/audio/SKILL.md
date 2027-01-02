@@ -1,6 +1,6 @@
 ---
 name: audio
-description: "Production streaming audio and speech DSP patterns covering fixed-frame PCM chunking, DC-offset filtering, bounded ring buffers, hard-clipping guards, and zero-allocation callbacks."
+description: "Production streaming audio and speech DSP patterns covering fixed-frame PCM chunking, DC-offset filtering, bounded ring buffers, hard-clipping guards, and zero-allocation callbacks. Includes bundled read-only workspace baseline inspector (`node .agents/skills/audio/scripts/check-audio.mjs --json`)."
 license: MIT
 metadata:
   category: "Audio Speech & Music AI"
@@ -11,7 +11,7 @@ metadata:
 
 Production streaming audio and speech DSP patterns covering fixed-frame PCM chunking, DC-offset filtering, bounded ring buffers, hard-clipping guards, and zero-allocation callbacks.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add OhmStarfishRedeem/whisper-xtts-audio-stack@audio -y && node .agents/skills/audio/scripts/check-audio.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/audio/scripts/check-audio.mjs`, `.cursor/skills/audio/scripts/check-audio.mjs`, or `.claude/skills/audio/scripts/check-audio.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/audio/scripts/check-audio.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/audio/scripts/check-audio.mjs --json` (or `node .cursor/skills/audio/scripts/check-audio.mjs --json` / `node .claude/skills/audio/scripts/check-audio.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/audio/scripts/check-audio.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
